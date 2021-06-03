@@ -19,4 +19,28 @@ Readthedocs needs to be linked to a repository, this is done by logging into the
 
 ## Unit tests
 
-Basic unit tests are implemented here as a Github action, which runs at particular trigger times in Github hosted VMs. These are setup through YAML files in the `.github/workflows` directory. A new workflow can be created by clicking on the `Actions` tab of the repository and selecting "New workflow". The one used here is based off the basic 
+Basic unit tests are implemented here as a Github action, which runs at particular trigger times in Github hosted VMs. These are setup through YAML files in the `.github/workflows` directory. A new workflow can be created by clicking on the `Actions` tab of the repository and selecting "New workflow". The one used here is based off the basic "Python package" workflow provided by Github. In the `.github/workflows/python-app.yml` file there is only one job "build" which has steps for setting up the environment, running `flake8` code checker, running the unit tests with coverage, and uploading the coverage report. 
+
+The line which runs the unit tests is the following: 
+
+```sh
+coverage run -m unittest tests/test_*.py
+```
+
+What this does is run the `unittest` module with all source files in the `tests` directory starting with `test_` passed as arguments. This means that the only files run as part of the testing operation are those with that prefix, and all these are expected to contain unit test code written with the `unittest` module. The best place to start on how to use this module is the documentation [here](https://docs.python.org/3/library/unittest.html), but in short unit tests are methods of a subclass of `unittest.TestCase`. This basic example runs tests to verify some basic properties:
+
+```python
+import unittest
+
+class BasicTest(unittest.TestCase):
+    def test1(self):
+        """Test to ensure a string literal is not None."""
+        self.assertNotNone("Hello, tester")  # a string literal is obviously not None
+
+    def test2(self):
+        """Test to check an exception is raised if trying to convert a bad number."""
+        with self.assertRaises(ValueError):
+            s=int("I'm not a number") 
+``` 
+
+The theory and purpose to unit tests is a large subject area but the objective is to test low level components in a thorough manner so that there's a reasonable expectation they are correct. Input data must be created to test classes and routines so that minor changes that would introduce errors can be caught before they become problems. Running unit tests whenever a commit is made or PR proposed to the `master` or `dev` branches ensures there's always a minimum level of correctness that's being enforced whenever new code is introduced. 
