@@ -1,4 +1,14 @@
-This documents the process done to setup the repository to automatically generate documentation with readthedocs, run unit tests at the right time, and integrate with CodeCov.
+This documents the process done to setup the repository to automatically generate documentation with readthedocs, run unit tests at the right time, and integrate with CodeCov. Github Actions are used for the CI/CD setup which is relatively simple at the moment and can be configured through Github, Readthedocs and Codecov have to be activated through their respective sites and connected as webhooks to the repository.
+
+This repo mostly follows [GitFlow](https://datasift.github.io/gitflow/IntroducingGitFlow.html) with a master branch which is always the current release of the code, and a dev branch that is the development version of the code. Branch protection rules are in place for master and dev which ensure that code can only be committed to these branches through reviewed PRs (although the rules are often left a little loose for dev out of convenience):
+
+* Require pull request reviews before merging
+* Require status checks to pass before merging ("build" action selected)
+* Require branches to be up to date before merging
+* Require linear history
+* Include administrators
+
+These are configured through the "Settings" -> "Branches" section of the repository. The basic idea to GitFlow is to have a master branch always representing the current release, new work being done on a dev branch with other branches derived from it for specific features. Merging into dev should be done through pull requests so that code can be reviewed, and typically master is only updated by pull request from dev when a new version of the software is ready to be released. These branch rules are designed to help enforce this.
 
 ## Documentation
 
