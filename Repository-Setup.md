@@ -54,3 +54,18 @@ class BasicTest(unittest.TestCase):
 ``` 
 
 The theory and purpose to unit tests is a large subject area but the objective is to test low level components in a thorough manner so that there's a reasonable expectation they are correct. Input data must be created to test classes and routines so that minor changes that would introduce errors can be caught before they become problems. Running unit tests whenever a commit is made or PR proposed to the `master` or `dev` branches ensures there's always a minimum level of correctness that's being enforced whenever new code is introduced. 
+
+## Codecov
+
+Code coverage is the metric of how much of the system's code was actual run when unit tests are executed. This helps identify code that isn't properly tested, such as conditional branches that aren't used by tests or dead code that's not being used at all. Having a high coverage metric indicates your tests are thorough so new code should be accompanied with new tests providing as close to 100% coverage as possible.
+
+[Codecov](https://about.codecov.io/) is another webhook that will use the coverage information from the `coverage` tool used in the `build` Github Action to present the coverage information in a convenient web interface. Codecov is setup by logging into its site with Github credentials, enabling access to the desired repository, specifically enabling it as a webhook. To send the coverage information a step is added to the `build` job at the end:
+
+```yaml
+- name: Upload coverage
+  uses: codecov/codecov-action@v1
+  with:
+    file: ./coverage.xml
+```
+
+This can be found in `.github/workflows/python-app.yml` after the unit tests are run. The tests are executed by the `coverage` which is then used to produce the `coverage.xml` file. Tests, or executing any script file, can be done locally with `coverage` followed by `coverage report` to see a simple output on the command line. See the [coverage docs](https://coverage.readthedocs.io) for more information.
