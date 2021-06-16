@@ -69,3 +69,16 @@ Code coverage is the metric of how much of the system's code was actual run when
 ```
 
 This can be found in `.github/workflows/python-app.yml` after the unit tests are run. The tests are executed by the `coverage` which is then used to produce the `coverage.xml` file. Tests, or executing any script file, can be done locally with `coverage` followed by `coverage report` to see a simple output on the command line. See the [coverage docs](https://coverage.readthedocs.io) for more information.
+
+## PyPI Release
+
+Whenever a new release is made this is uploaded automatically to PyPI using the default Github workflow "Publish Python 
+Package". To upload to PyPI [these steps](https://packaging.python.org/tutorials/packaging-projects/) explain the 
+process. For this repo the basic steps are:
+
+1. Create account on pypi.org
+2. Create a wheel file with `python setup.py bdist_wheel`, this creates `dist/RandomDataset-0.1.0-py3-none-any.whl`
+3. Upload this package manually to PyPI with `python -m twine upload dist/*` (assuming you have twine already installed)
+4. Get the API token for the new package and set it to the secret `PYPI_API_TOKEN` in the repository's settings
+5. Add the workflow file `.github/workflows/python-publish.yml` from [here](https://github.com/actions/starter-workflows/blob/main/ci/python-publish.yml).
+6. Commit changes and create a release for the project, this should upload to PyPI automatically
